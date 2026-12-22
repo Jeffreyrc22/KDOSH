@@ -25,12 +25,10 @@ export default function Privacy() {
           información clínica, diagnósticos ni fotografías.
         </p>
         <p>
-          El formulario prepara un borrador en tu dispositivo. El enlace que
-          abre tu aplicación de correo o WhatsApp incluye los datos del
-          formulario y puede quedar en el historial. Si copias el mensaje,
-          también quedará en el portapapeles. Cada servicio aplica su propia
-          política de privacidad. Para hacernos llegar tu solicitud debes
-          enviarla desde la aplicación.
+          El formulario envía la solicitud al correo de contacto mediante el
+          proveedor seguro de correo de la web. WhatsApp permanece disponible
+          como canal alternativo. No guardamos una base de datos de formularios
+          enviados.
         </p>
         <h2>Conservación y derechos</h2>
         <p>

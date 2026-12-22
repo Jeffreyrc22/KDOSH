@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Mail, Copy } from "lucide-react";
+import { Mail, Copy, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useForm, useWatch } from "react-hook-form";
@@ -72,6 +72,10 @@ export default function Request({
   const selected = options?.find((o) => o.slug === initial);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [url, setUrl] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sendStatus, setSendStatus] = useState<"idle" | "success" | "error">(
+    "idle",
+  );
   const {
     control,
     register,
@@ -107,7 +111,7 @@ export default function Request({
         {errors[key]?.message}
       </span>
     );
-  const submit = handleSubmit((data, event) => {
+  const submit = handleSubmit(async (data, event) => {
     const channel = (
       event?.nativeEvent as SubmitEvent
     )?.submitter?.getAttribute("value");
@@ -139,16 +143,28 @@ export default function Request({
         ? "Solicitud de " + assessment
         : "Consulta · " + data.subject;
       const body = lines.join("\r\n");
-      const mailto =
-        "mailto:" +
-        site.email +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
       setUrl("");
-      setDraft({ url: mailto, subject, body });
-      window.open(mailto, "_self");
+      setDraft(null);
+      setSendStatus("idle");
+      setSending(true);
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...data,
+            subject,
+            message: body,
+            kind: options ? "valoracion" : "consulta",
+          }),
+        });
+        if (!response.ok) throw new Error("No se pudo enviar la solicitud");
+        setSendStatus("success");
+      } catch {
+        setSendStatus("error");
+      } finally {
+        setSending(false);
+      }
       return;
     }
     setDraft(null);
@@ -164,6 +180,7 @@ export default function Request({
       onChange={() => {
         setUrl("");
         setDraft(null);
+        setSendStatus("idle");
       }}
       className="request"
       autoComplete="on"
@@ -291,8 +308,12 @@ export default function Request({
       </div>
       <div className="wide request-send">
         <div className="request-actions">
-          <button className="btn" type="submit" value="email">
-            <Mail size={20} aria-hidden="true" /> Abrir correo
+          <button className="btn" type="submit" value="email" disabled={sending}>
+            {sending ? (
+              <LoaderCircle size={20} aria-hidden="true" className="spin" />
+            ) : (
+              <Mail size={20} aria-hidden="true" />
+            )} Enviar consulta
           </button>
           <button
             className="btn request-whatsapp"
@@ -304,8 +325,20 @@ export default function Request({
         </div>
         {!draft && !url && (
           <p className="text-sm mt-4">
-            Revisa y envía el mensaje en la aplicación que elijas. Evita incluir
+            Tu solicitud se enviará directamente al equipo. Evita incluir
             información médica.
+          </p>
+        )}
+        {sendStatus === "success" && (
+          <p role="status" className="draft-help">
+            <strong>Solicitud enviada.</strong> Hemos recibido tus datos y te
+            responderemos pronto.
+          </p>
+        )}
+        {sendStatus === "error" && (
+          <p role="alert" className="draft-help">
+            No pudimos enviar la solicitud. Inténtalo de nuevo en unos minutos
+            o contáctanos por WhatsApp.
           </p>
         )}
         {draft && <EmailHelp draft={draft} />}
