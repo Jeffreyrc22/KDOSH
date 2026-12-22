@@ -19,8 +19,7 @@ export async function POST(request: Request) {
     let apiKey = process.env.RESEND_API_KEY;
     let sender = process.env.RESEND_FROM;
     try {
-      const cloudflareEnv = (await getCloudflareContext({ async: true }))
-        .env as CloudflareEnv & {
+      const cloudflareEnv = getCloudflareContext().env as CloudflareEnv & {
         RESEND_API_KEY?: string;
         RESEND_FROM?: string;
       };
