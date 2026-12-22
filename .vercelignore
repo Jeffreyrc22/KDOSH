@@ -1,0 +1,9 @@
+tmp/
+private/
+reports/
+tests/
+test-results/
+playwright-report/
+scripts/
+.env*
+.git/
