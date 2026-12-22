@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { site } from "@/config/site";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 const requestSchema = z.object({
   name: z.string().trim().min(3).max(80),
@@ -15,7 +16,19 @@ const requestSchema = z.object({
 export async function POST(request: Request) {
   try {
     const payload = requestSchema.parse(await request.json());
-    const apiKey = process.env.RESEND_API_KEY;
+    let apiKey = process.env.RESEND_API_KEY;
+    let sender = process.env.RESEND_FROM;
+    try {
+      const cloudflareEnv = (await getCloudflareContext({ async: true }))
+        .env as CloudflareEnv & {
+        RESEND_API_KEY?: string;
+        RESEND_FROM?: string;
+      };
+      apiKey ??= cloudflareEnv.RESEND_API_KEY;
+      sender ??= cloudflareEnv.RESEND_FROM;
+    } catch {
+      // Local Next.js development can run without a Cloudflare context.
+    }
     if (!apiKey) {
       return NextResponse.json(
         { error: "El servicio de correo no está configurado." },
@@ -30,7 +43,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM ?? "KDOSH Web <onboarding@resend.dev>",
+        from: sender ?? "KDOSH Web <onboarding@resend.dev>",
         to: [site.email],
         reply_to: payload.email || undefined,
         subject: `[Web] ${payload.subject}`,
