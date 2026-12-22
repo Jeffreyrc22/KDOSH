@@ -35,8 +35,21 @@ export default function Footer() {
             <a href={whatsapp()} target="_blank" rel="noreferrer">
               WhatsApp
             </a>
-            {site.instagram && <a href={site.instagram}>Instagram</a>}
-            {site.facebook && <a href={site.facebook}>Facebook</a>}
+            {site.instagram && (
+              <a href={site.instagram} target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+            )}
+            {site.facebook && (
+              <a href={site.facebook} target="_blank" rel="noreferrer">
+                Facebook
+              </a>
+            )}
+            {site.tiktok && (
+              <a href={site.tiktok} target="_blank" rel="noreferrer">
+                TikTok
+              </a>
+            )}
           </div>
         </div>
         <p className="text-xs mb-6">{site.disclaimer}</p>
