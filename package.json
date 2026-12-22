@@ -8,6 +8,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "cloudflare:build": "opennextjs-cloudflare build",
+    "deploy": "opennextjs-cloudflare deploy",
+    "preview": "opennextjs-cloudflare preview",
     "start": "next start",
     "lint": "eslint src tests *.ts *.mjs",
     "typecheck": "next typegen && tsc --noEmit",
@@ -16,31 +19,33 @@
     "auditweb": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@hookform/resolvers": "7.0.16",
+    "framer-motion": "15.0.2",
+    "lucide-react": "1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "lucide-react": "1.91.0",
-    "framer-motion": "15.0.2",
-    "zod": "4.6.7",
     "react-hook-form": "7.93.0",
-    "@hookform/resolvers": "7.0.16",
-    "@fontsource-variable/cormorant-garamond": "5.3.1",
-    "@fontsource-variable/manrope": "5.3.2",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "eslint-config-next": "16.5.1",
+    "@axe-core/playwright": "4.14.1",
+    "@opennextjs/cloudflare": "1.21.2",
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "prettier": "3.10.3",
-    "@playwright/test": "1.66.0",
-    "@axe-core/playwright": "4.14.1",
-    "lighthouse": "13.8.0",
     "chrome-launcher": "1.2.3",
     "eslint": "9.39.5",
-    "typescript": "5.9.3",
+    "eslint-config-next": "16.5.1",
+    "lighthouse": "13.8.0",
+    "prettier": "3.10.3",
     "tailwindcss": "4.3.5",
-    "@tailwindcss/postcss": "4.3.5"
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0"
   }
 }

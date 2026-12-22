@@ -57,6 +57,10 @@ No hay base de datos de pacientes, analítica de formularios ni API de reservas.
 
 Los textos legales son borradores para revisión del establecimiento. Antes del lanzamiento confirma identificación y domicilio del responsable, canal de reclamos, retención, proveedores, condiciones comerciales y alcance de cada servicio, en particular láser y postoperatorios. Referencias de revisión en Colombia: [Ley 1581 de 2012](https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981) y [orientación del Ministerio de Salud sobre procedimientos estéticos](https://www.minsalud.gov.co/Normatividad_Nuevo/Concepto%20Jur%C3%ADdico%20No%202026423000046632%20ID%201563882.pdf).
 
+## Cloudflare Workers
+
+El proyecto incluye la configuración de OpenNext en `wrangler.jsonc`. El nombre del Worker es `kdosh` y el binding `WORKER_SELF_REFERENCE` apunta al mismo Worker. En Cloudflare Workers Builds usa `npm run cloudflare:build` como comando de build y `npx wrangler deploy` como comando de deploy. También puedes ejecutar `npm run deploy` desde un entorno autenticado con Wrangler. No uses `npm run build` como único paso de publicación porque genera `.next` y todavía no genera el bundle `.open-next` que necesita Workers.
+
 ## Verificación
 
 Con Chrome instalado y una compilación vigente, ejecuta en otra terminal los siguientes comandos.
